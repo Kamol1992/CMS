@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'menu' => 'Menu',
+    'dashboard' => 'Panel główny',
+    'posts' => 'Wpisy',
+    'categories' => 'Kategorie',
+    'panel' => 'Panel',
+    'users' => 'Użytkownicy',
+    'settings' => 'Ustawienia',
+    'logout' => 'Wyloguj się',
+    'login' => 'Zaloguj się',
+    'register' => 'Zarejestruj się',
+    'home' => 'Strona główna',
+    'list_posts' => 'Lista wpisów',
+    'create_post' => 'Stwórz nowy wpis',
+    'seo' => 'SEO',
+    'main_page' => 'Strona główna',
+    'pages' => 'Strony',
+    'list_pages' => 'Lista stron',
+    'create_page' => 'Stwórz nową stronę',
+    'count_posts' => 'Liczba wpisów',
+    'count_pages' => 'Liczba stron',
+    'comments' => 'Komentarze',
+    'profile' => 'Profil',
+    'created_pages' => 'Utworzone strony',
+    'created_posts' => 'Utworzone wpisy',
+    'pending' => 'Oczekujące',
+    'summary' => 'Podsumowanie',
+    'edit_profile' => 'Edytuj profil',
+    'manage' => 'Zarządzaj',
+    'see_list' => 'Zobacz listę',
+    'count_page' => 'Liczba stron',
+    'pl'=>'🇵🇱 Polski',
+    'en'=>'🇬🇧 Angielski'
+
+];

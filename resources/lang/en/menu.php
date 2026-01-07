@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'menu' => 'Menu',
+    'dashboard' => 'Dashboard',
+    'posts' => 'Posts',
+    'categories' => 'Categories',
+    'panel' => 'Panel',
+    'users' => 'Users',
+    'settings' => 'Settings',
+    'logout' => 'Logout',
+    'login' => 'Login',
+    'register' => 'Register',
+    'home' => 'Home',
+    'list_posts' => 'List Posts',
+    'create_post' => 'Create New Post',
+    'seo' => 'SEO',
+    'main_page' => 'Main Page',
+    'pages' => 'Pages',
+    'list_pages' => 'List Pages',
+    'create_page' => 'Create New Page',
+    'count_posts' => 'Count of Posts',
+    'count_pages' => 'Count of Pages',
+    'comments' => 'Comments',
+    'profile' => 'Profile',
+    'created_pages' => 'Created Pages',
+    'created_posts' => 'Created Posts',
+    'pending' => 'Pending',
+    'summary' => 'Summary',
+    'edit_profile' => 'Edit Profile',
+    'manage' => 'Manage',
+    'see_list' => 'See List',
+    'count_page' => 'Count of Pages',
+    'pl'=> '🇵🇱 Polish',
+    'en'=>'🇬🇧 English'
+
+];

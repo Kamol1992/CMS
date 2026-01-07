@@ -1,0 +1,59 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// Custom styles
+.content {
+  flex: 1;
+}
+
+textarea {
+  min-height: 300px;   /* domyślna wysokość */
+  resize: both;        /* pozwala zmieniać rozmiar w pionie i poziomie */
+  width: 100%;         /* pełna szerokość kontenera */
+  padding: 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Styl dla kontenera CKEditor */
+.ck-editor__editable {
+  min-height: 300px;   /* większy startowy obszar edycji */
+  resize: both;        /* możliwość zmiany rozmiaru */
+  overflow: auto;      /* przewijanie jeśli treść jest większa */
+}
+
+/* Cała strona dopasowana do szerokości ekranu */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; /* ukrywa poziomy scrollbar */
+}
+
+/* Kontener w navbarze – dopasowanie */
+.navbar .container {
+  max-width: 100%;
+}
+
+/* Główna treść */
+main {
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+/* Drobne poprawki dla responsywności */
+.navbar-nav {
+  flex-wrap: wrap; /* linki w menu mogą się zawijać */
+}
+
+.navbar-brand {
+  white-space: nowrap; /* logo nie łamie się w dziwnych miejscach */
+}
+
+
