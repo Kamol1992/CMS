@@ -28,4 +28,9 @@ return [
     'not_created_yet' => 'You have not created any pages yet.',
     'latest_pages' => 'Latest Pages',
     'date' => 'Date',
+    'create_home_page' => 'Save Home Page',
+    'home_page' => 'Home Page',
+    'create_home_page_heading' => 'Create Home Page',
+    'edit_home_page_heading'=> 'Edit Home Page',
+    'edit_home_page'=> 'Edit Home Page',
 ];

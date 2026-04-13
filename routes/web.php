@@ -6,6 +6,7 @@ use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\FooterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,9 +19,11 @@ use App\Http\Controllers\Auth\VerificationController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+Route::get('/', [App\Http\Controllers\HomeController::class, 'show'])->name('home');
 
 // Logowanie
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -67,8 +70,34 @@ Route::get('/{page}', [App\Http\Controllers\LandingController::class, 'show'])->
 
 Auth::routes(['verify' => true]);
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// home route
+Route::get('/panel/home/create', [App\Http\Controllers\HomeController::class, 'create'])->name('panel.home.create');
+Route::post('/panel/home/store', [App\Http\Controllers\HomeController::class, 'store'])->name('panel.home.store');
+Route::get('/panel/home/edit', [App\Http\Controllers\HomeController::class, 'edit'])->name('panel.home.edit');
+Route::put('/panel/home/update', [App\Http\Controllers\HomeController::class, 'update'])->name('panel.home.update');
+
+// Baner Routes
+Route::post('/panel/home/baner_create', [App\Http\Controllers\BanerController::class, 'store'])->name('panel.baner.store');
+Route::put('/panel/home/baner_update/{baner}', [App\Http\Controllers\BanerController::class, 'update'])->name('panel.baner.update');
+
+// Menu Routes
+Route::get('/panel/menu/create', [App\Http\Controllers\MenuController::class, 'create'])->name('panel.menu.create');
+Route::get('/panel/menu/edit', [App\Http\Controllers\MenuController::class, 'edit'])->name('panel.menu.edit');
+Route::post('/panel/menu/store', [App\Http\Controllers\MenuController::class, 'store'])->name('panel.menu.store');
+Route::delete('/panel/menu/remove/{id}', [App\Http\Controllers\MenuController::class, 'remove'])->name('panel.menu.remove');
+Route::put('/panel/menu/{menu}', [App\Http\Controllers\MenuController::class, 'update'])->name('panel.menu.update');
+
+// Footer Routes
+Route::get('/panel/footer/create', [App\Http\Controllers\FooterController::class, 'create'])->name('panel.footer.create');
+Route::get('/panel/footer/edit', [App\Http\Controllers\FooterController::class, 'edit'])->name('panel.footer.edit');
+Route::post('/panel/footer/store', [App\Http\Controllers\FooterController::class, 'storeMany'])->name('panel.footer.store');
+// Route::put('/panel/footer/update', [App\Http\Controllers\FooterController::class, 'update'])->name('panel.footer.update');
+Route::put('/footer/update', [FooterController::class, 'massUpdate']) ->name('panel.footer.update');
+// Route::get('/footer', [App\Http\Controllers\FooterController::class, 'show'])->name('footer.show');
+
+
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

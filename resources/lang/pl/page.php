@@ -28,4 +28,10 @@ return [
     'not_created_yet' => 'Nie stworzyłeś jeszcze żadnych stron.',
     'latest_pages' => 'Najnowsze strony',
     'date' => 'Data',
+    'create_home_page' => 'Zapisz stronę główną',
+    'home_page' => 'Strona główna',
+    'create_home_page_heading' => 'Tworzenie strony głównej',
+    'edit_home_page_heading'=> 'Edytowanie strony głównej',
+    'edit_home_page'=> 'Edytuj stronę główną',
+
 ];

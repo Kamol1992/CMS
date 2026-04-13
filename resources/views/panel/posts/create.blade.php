@@ -2,15 +2,15 @@
 <!doctype html>
 <html lang="pl">
 <!-- HEAD -->
-@include('partials.head')
+@include('panel.partials.head')
 <!--END HEAD -->
 <body class="bg-light">
 <!-- MENU -->
-@include('partials.menu')
+@include('panel.partials.menu')
 <!-- END MENU -->
 <div class="d-flex">
     <!-- Sidebar -->
-    @include('partials.sidebar')
+    @include('panel.partials.sidebar')
     <!-- END Sidebar -->
     <!-- Main content -->
     <main class="content p-4">

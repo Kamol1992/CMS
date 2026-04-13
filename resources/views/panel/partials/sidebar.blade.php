@@ -38,7 +38,7 @@
     </a>
 
     <!-- Strona główna -->
-    <a class="nav-link d-flex align-items-center mb-2" href="">
+    <a class="nav-link d-flex align-items-center mb-2" href="{{ route('panel.home.create') }}">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door me-2" viewBox="0 0 16 16">
             <path d="M8.354 1.146a.5.5 0 0 0-.708 0L1 7.793V14.5A1.5 1.5 0 0 0 2.5 16h11a1.5 1.5 0 0 0 1.5-1.5V7.793l-6.646-6.647zM2 8.5V14a.5.5 0 0 0 .5.5H6v-4h4v4h3.5a.5.5 0 0 0 .5-.5V8.5l-6-6-6 6z"/>
         </svg>
@@ -46,12 +46,23 @@
     </a>
 
     <!-- Menu -->
-    <a class="nav-link d-flex align-items-center mb-2" href="">
+    <a class="nav-link d-flex align-items-center mb-2" href="{{ route('panel.menu.create') }}">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list me-2" viewBox="0 0 16 16">
             <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1h-10a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1h-10a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1h-10a.5.5 0 0 1-.5-.5z"/>
         </svg>
         {{ __('menu.menu') }}
     </a>
+
+     <!-- Footer -->
+    <a class="nav-link d-flex align-items-center mb-2" href="{{ route('panel.footer.create') }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            class="bi bi-layout-sidebar-inset me-2" viewBox="0 0 16 16">
+            <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12z"/>
+            <path d="M4 2h1v12H4V2z"/>
+        </svg>
+        {{ __('footer.footer') }}
+    </a>
+
 
     <!-- SEO -->
     <a class="nav-link d-flex align-items-center mb-2" href="">

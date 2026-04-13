@@ -1,3 +1,6 @@
+<?php
+// dd($home);
+?>
 <form method="POST" action="{{ $action }}" enctype="multipart/form-data">
     @csrf
     @if ($method === 'PUT')
@@ -5,11 +8,13 @@
     @else
         @method('POST')
     @endif
+    @if (!$home)
     <div class="mb-3">
-        <div class="mb-3">
         <label for="title" class="form-label">{{ __('page.seo_url') }}</label>
         <input type="text" class="form-control" id="url" name="url" value="{{ old('url', $page->url ??'') }}">
     </div>
+    @endif
+    <div class="mb-3">
         <label for="title" class="form-label">{{ __('page.title') }}</label>
         <input type="text" class="form-control" id="title" name="title" value="{{ old('title', $page->title ??'') }}" required>
     </div>
@@ -17,10 +22,12 @@
         <label for="content" class="form-label">{{ __('page.content') }}</label>
         <textarea name="content" id="ck_editor">{{ old('content', $page->content ?? '') }}</textarea>
     </div>
+    @if (!$home)
     <div class="mb-3">
         <label for="title" class="form-label">{{ __('page.excerpt') }}</label>
         <input type="text" class="form-control" id="excerpt" name="excerpt" value="{{ old('excerpt', $page->excerpt ?? '') }}">
     </div>
+    @endif
     <div class="mb-3">
         <label for="image" class="form-label">Obrazek wpisu</label>
         @if(@!empty($page) && $page->image)

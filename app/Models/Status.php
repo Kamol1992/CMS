@@ -23,4 +23,8 @@ class Status extends Model
     {
         return $this->hasMany(Page::class, 'status', 'key');
     }
+    public function homes()
+    {
+        return $this->hasMany(Home::class, 'status', 'key');
+    }
 }

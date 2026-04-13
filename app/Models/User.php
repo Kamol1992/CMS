@@ -46,4 +46,14 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Post::class);
     }
+
+    public function pages()
+    {
+        return $this->hasMany(Page::class);
+    }
+
+    public function homes()
+    {
+        return $this->hasMany(Home::class);
+    }
 }

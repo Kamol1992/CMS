@@ -22,7 +22,7 @@ class PageController extends Controller
 
     public function index()
     {
-        $pages = Page::active()->with(['user','status'])->latest()->paginate(10);
+        $pages = Page::active()->with(['user','status'])->latest()->paginate(50);
         return view('panel.pages.index', compact('pages'));
     }
 

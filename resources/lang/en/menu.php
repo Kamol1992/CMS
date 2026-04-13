@@ -32,6 +32,16 @@ return [
     'see_list' => 'See List',
     'count_page' => 'Count of Pages',
     'pl'=> '🇵🇱 Polish',
-    'en'=>'🇬🇧 English'
+    'en'=>'🇬🇧 English',
+    'menu_manager' => 'Menu Management',
+    'add_menu_item' => 'Add Menu Item',
+    'edit_menu_item' => 'Edit Menu Item',
+    'current_menu_items' => 'Current Menu Items',
+    'edit' => 'Edit',
+    'delete' => 'Delete',
+    'save' => 'Save',
+    'active' => 'Active',
+    'add_menu_item' => 'Add Menu Item',
+    'edit_menu_item' => 'Edit Menu Item',
 
 ];

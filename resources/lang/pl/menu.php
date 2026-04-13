@@ -32,6 +32,15 @@ return [
     'see_list' => 'Zobacz listę',
     'count_page' => 'Liczba stron',
     'pl'=>'🇵🇱 Polski',
-    'en'=>'🇬🇧 Angielski'
+    'en'=>'🇬🇧 Angielski',
+    'menu_manager' => 'Zarządzanie menu',
+    'add_menu_item' => 'Dodaj element menu',
+    'edit_menu_item' => 'Edytuj element menu',
+    'current_menu_items' => 'Aktualne elementy menu',
+    'edit' => 'Edytuj',
+    'delete' => 'Usuń',
+    'save' => 'Zapisz',
+    'active' => 'Aktywny',
+];
 
 ];
