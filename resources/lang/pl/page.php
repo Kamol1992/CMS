@@ -33,5 +33,4 @@ return [
     'create_home_page_heading' => 'Tworzenie strony głównej',
     'edit_home_page_heading'=> 'Edytowanie strony głównej',
     'edit_home_page'=> 'Edytuj stronę główną',
-
 ];

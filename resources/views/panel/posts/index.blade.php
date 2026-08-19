@@ -75,7 +75,7 @@
                                         <form action="{{ route('panel.post.remove', $post->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger float-end" onclick="return confirm('Czy na pewno chcesz usunąć ten wpis?')">Usuń</button>
+                                            <button type="submit" class="btn btn-md btn-icon float-end" title="{{ __('post.delete_post') }}" onclick="return confirm('Czy na pewno chcesz usunąć ten wpis?')"><i class="fa-solid fa-trash-can"></i></button>
                                         </form>
                                     </li>
                                 @endforeach

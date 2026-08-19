@@ -7,6 +7,9 @@
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
 
+//Font Awesome
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
 // Custom styles
 .content {
   flex: 1;
@@ -44,7 +47,6 @@ html, body {
 main {
   width: 100%;
   max-width: 100%;
-  padding: 1rem;
 }
 
 /* Drobne poprawki dla responsywności */
@@ -55,5 +57,21 @@ main {
 .navbar-brand {
   white-space: nowrap; /* logo nie łamie się w dziwnych miejscach */
 }
+
+//Button icons===============================
+.btn-icon i {
+    font-size: 1.3em;
+    transition: color .3s ease, font-size .3s ease; /* płynna animacja */
+}
+.btn-icon:hover{
+    font-size: 1.4em; /* delikatne powiększenie ikony przy hoverze */
+}
+.btn-icon:hover i.fa-pen-to-square{
+    color: #198754; /* zmiana koloru ikony przy hoverze */
+}
+.btn-icon:hover i.fa-trash-can{
+    color: #dc3545; /* zmiana koloru ikony przy hoverze */
+}
+//===============================================
 
 

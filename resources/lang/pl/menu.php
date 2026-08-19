@@ -31,8 +31,8 @@ return [
     'manage' => 'Zarządzaj',
     'see_list' => 'Zobacz listę',
     'count_page' => 'Liczba stron',
-    'pl'=>'🇵🇱 Polski',
-    'en'=>'🇬🇧 Angielski',
+    'pl' => '🇵🇱 Polski',
+    'en' => '🇬🇧 Angielski',
     'menu_manager' => 'Zarządzanie menu',
     'add_menu_item' => 'Dodaj element menu',
     'edit_menu_item' => 'Edytuj element menu',
@@ -41,6 +41,13 @@ return [
     'delete' => 'Usuń',
     'save' => 'Zapisz',
     'active' => 'Aktywny',
-];
-
+    'name' => 'Nazwa wyświetlona w menu',
+    'type_link' => 'Typ linku',
+    'chosen_url' => 'Wybierz typ linku',
+    'chosen_page' => 'Wybierz stronę',
+    'chosen_post' => 'Wybierz wpis',
+    'custom_url' => 'Niestandardowy URL',
+    'parent_menu' => 'Menu nadrzędne',
+    'order' => 'Kolejność',
+    'active_menu' => 'Aktywny',
 ];

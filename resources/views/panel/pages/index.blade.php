@@ -76,7 +76,7 @@
                                         <form action="{{ route('panel.page.remove', $page->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger float-end" onclick="return confirm('Czy na pewno chcesz usunąć ten stronę?')">Usuń</button>
+                                            <button type="submit" class="btn btn-md btn-icon float-end" title="{{ __('page.delete_page') }}" onclick="return confirm('Czy na pewno chcesz usunąć ten stronę?')"><i class="fa-solid fa-trash-can"></i></button>
                                         </form>
                                     </li>
                                 @endforeach

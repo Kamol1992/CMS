@@ -41,7 +41,13 @@ return [
     'delete' => 'Delete',
     'save' => 'Save',
     'active' => 'Active',
-    'add_menu_item' => 'Add Menu Item',
-    'edit_menu_item' => 'Edit Menu Item',
-
+    'name' => 'Name displayed in menu',
+    'type_link' => 'Type of link',
+    'chosen_url' => 'Choose link type',
+    'chosen_page' => 'Choose page',
+    'chosen_post' => 'Choose post',
+    'custom_url' => 'Custom URL',
+    'parent_menu' => 'Parent menu',
+    'order' => 'Order',
+    'active_menu' => 'Active',
 ];

@@ -42,62 +42,66 @@ Route::post('/email/resend', [VerificationController::class, 'resend'])->name('v
 
 Route::get('/language/{locale}', [LanguageController::class, 'change'])->name('language.change');
 
+Route::middleware('auth')->group(function () {
+    // Panel Dashboard
+    Route::get('/panel', [App\Http\Controllers\PanelController::class, 'show'])->name('panel');
 
-// Panel Dashboard
-Route::get('/panel', [App\Http\Controllers\PanelController::class, 'show'])->name('panel');
+    //Post Routes
+    Route::get('/panel/post/create', [App\Http\Controllers\PostController::class, 'create'])->name('panel.post.create');
+    Route::post('/post/store', [App\Http\Controllers\PostController::class, 'store'])->name('panel.post.store');
+    Route::get('/panel/post', [App\Http\Controllers\PostController::class, 'index'])->name('panel.post.index');
+    Route::get('/panel/post/edit/{post}', [App\Http\Controllers\PostController::class, 'edit'])->name('panel.post.edit');
+    Route::put('/panel/post/update/{post}', [App\Http\Controllers\PostController::class, 'update'])->name('panel.post.update');
+    Route::delete('/panel/post/remove/{post}', [App\Http\Controllers\PostController::class, 'remove'])->name('panel.post.remove');
+    // Blog Routes
+    Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+    Route::get('/blog/{post}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 
-//Post Routes
-Route::get('/panel/post/create', [App\Http\Controllers\PostController::class, 'create'])->name('panel.post.create');
-Route::post('/post/store', [App\Http\Controllers\PostController::class, 'store'])->name('panel.post.store');
-Route::get('/panel/post', [App\Http\Controllers\PostController::class, 'index'])->name('panel.post.index');
-Route::get('/panel/post/edit/{post}', [App\Http\Controllers\PostController::class, 'edit'])->name('panel.post.edit');
-Route::put('/panel/post/update/{post}', [App\Http\Controllers\PostController::class, 'update'])->name('panel.post.update');
-Route::delete('/panel/post/remove/{post}', [App\Http\Controllers\PostController::class, 'remove'])->name('panel.post.remove');
-// Blog Routes
-Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
-Route::get('/blog/{post}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
+    // Page Routes
+    Route::get('/panel/page', [App\Http\Controllers\PageController::class, 'index'])->name('panel.page.index');
+    Route::get('/panel/page/create', [App\Http\Controllers\PageController::class, 'create'])->name('panel.page.create');
+    Route::post('/page/store', [App\Http\Controllers\PageController::class, 'store'])->name('panel.page.store');
+    Route::get('/panel/page/edit/{page}', [App\Http\Controllers\PageController::class, 'edit'])->name('panel.page.edit');
+    Route::put('/panel/page/update/{page}', [App\Http\Controllers\PageController::class, 'update'])->name('panel.page.update');
+    Route::delete('/panel/page/remove/{page}', [App\Http\Controllers\PageController::class, 'remove'])->name('panel.page.remove');
 
-// Page Routes
-Route::get('/panel/page', [App\Http\Controllers\PageController::class, 'index'])->name('panel.page.index');
-Route::get('/panel/page/create', [App\Http\Controllers\PageController::class, 'create'])->name('panel.page.create');
-Route::post('/page/store', [App\Http\Controllers\PageController::class, 'store'])->name('panel.page.store');
-Route::get('/panel/page/edit/{page}', [App\Http\Controllers\PageController::class, 'edit'])->name('panel.page.edit');
-Route::put('/panel/page/update/{page}', [App\Http\Controllers\PageController::class, 'update'])->name('panel.page.update');
-Route::delete('/panel/page/remove/{page}', [App\Http\Controllers\PageController::class, 'remove'])->name('panel.page.remove');
+
+    // home route
+    Route::get('/panel/home/create', [App\Http\Controllers\HomeController::class, 'create'])->name('panel.home.create');
+    Route::post('/panel/home/store', [App\Http\Controllers\HomeController::class, 'store'])->name('panel.home.store');
+    Route::get('/panel/home/edit', [App\Http\Controllers\HomeController::class, 'edit'])->name('panel.home.edit');
+    Route::put('/panel/home/update', [App\Http\Controllers\HomeController::class, 'update'])->name('panel.home.update');
+
+    // Baner Routes
+    Route::post('/panel/home/baner_create', [App\Http\Controllers\BanerController::class, 'store'])->name('panel.baner.store');
+    Route::put('/panel/home/baner_update/{baner}', [App\Http\Controllers\BanerController::class, 'update'])->name('panel.baner.update');
+
+    // Menu Routes
+    Route::get('/panel/menu/create', [App\Http\Controllers\MenuController::class, 'create'])->name('panel.menu.create');
+    Route::get('/panel/menu/edit', [App\Http\Controllers\MenuController::class, 'edit'])->name('panel.menu.edit');
+    Route::post('/panel/menu/store', [App\Http\Controllers\MenuController::class, 'store'])->name('panel.menu.store');
+    Route::delete('/panel/menu/remove/{id}', [App\Http\Controllers\MenuController::class, 'remove'])->name('panel.menu.remove');
+    Route::put('/panel/menu/{menu}', [App\Http\Controllers\MenuController::class, 'update'])->name('panel.menu.update');
+
+    // Footer Routes
+    Route::get('/panel/footer/create', [App\Http\Controllers\FooterController::class, 'create'])->name('panel.footer.create');
+    Route::get('/panel/footer/edit', [App\Http\Controllers\FooterController::class, 'edit'])->name('panel.footer.edit');
+    Route::post('/panel/footer/store', [App\Http\Controllers\FooterController::class, 'storeMany'])->name('panel.footer.store');
+    // Route::put('/panel/footer/update', [App\Http\Controllers\FooterController::class, 'update'])->name('panel.footer.update');
+    Route::put('/footer/update', [FooterController::class, 'massUpdate']) ->name('panel.footer.update');
+    // Route::get('/footer', [App\Http\Controllers\FooterController::class, 'show'])->name('footer.show');
+});
+
+
+
+
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Auth::routes();
 
 // Landing Page Routes
 Route::get('/{page}', [App\Http\Controllers\LandingController::class, 'show'])->name('landing.show');
 
 Auth::routes(['verify' => true]);
-
-// home route
-Route::get('/panel/home/create', [App\Http\Controllers\HomeController::class, 'create'])->name('panel.home.create');
-Route::post('/panel/home/store', [App\Http\Controllers\HomeController::class, 'store'])->name('panel.home.store');
-Route::get('/panel/home/edit', [App\Http\Controllers\HomeController::class, 'edit'])->name('panel.home.edit');
-Route::put('/panel/home/update', [App\Http\Controllers\HomeController::class, 'update'])->name('panel.home.update');
-
-// Baner Routes
-Route::post('/panel/home/baner_create', [App\Http\Controllers\BanerController::class, 'store'])->name('panel.baner.store');
-Route::put('/panel/home/baner_update/{baner}', [App\Http\Controllers\BanerController::class, 'update'])->name('panel.baner.update');
-
-// Menu Routes
-Route::get('/panel/menu/create', [App\Http\Controllers\MenuController::class, 'create'])->name('panel.menu.create');
-Route::get('/panel/menu/edit', [App\Http\Controllers\MenuController::class, 'edit'])->name('panel.menu.edit');
-Route::post('/panel/menu/store', [App\Http\Controllers\MenuController::class, 'store'])->name('panel.menu.store');
-Route::delete('/panel/menu/remove/{id}', [App\Http\Controllers\MenuController::class, 'remove'])->name('panel.menu.remove');
-Route::put('/panel/menu/{menu}', [App\Http\Controllers\MenuController::class, 'update'])->name('panel.menu.update');
-
-// Footer Routes
-Route::get('/panel/footer/create', [App\Http\Controllers\FooterController::class, 'create'])->name('panel.footer.create');
-Route::get('/panel/footer/edit', [App\Http\Controllers\FooterController::class, 'edit'])->name('panel.footer.edit');
-Route::post('/panel/footer/store', [App\Http\Controllers\FooterController::class, 'storeMany'])->name('panel.footer.store');
-// Route::put('/panel/footer/update', [App\Http\Controllers\FooterController::class, 'update'])->name('panel.footer.update');
-Route::put('/footer/update', [FooterController::class, 'massUpdate']) ->name('panel.footer.update');
-// Route::get('/footer', [App\Http\Controllers\FooterController::class, 'show'])->name('footer.show');
-
-
-// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
-Auth::routes();
 
 // Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

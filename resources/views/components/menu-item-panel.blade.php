@@ -2,14 +2,14 @@
     <div class="d-flex justify-content-between align-items-center">
         {{ $item->name }}
         <div>
-            <button class="btn btn-sm btn-warning" onclick="toggleEdit({{ $item->id }})">
-                Edytuj
+            <button class="btn btn-md btn-icon" onclick="toggleEdit({{ $item->id }})">
+                <i class="fa-solid fa-pen-to-square"></i>
             </button>
             <form action="{{ route('panel.menu.remove', $item->id) }}" method="POST" class="d-inline float-end">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn btn-sm btn-danger"
-                onclick="{return confirm('Jeżeli usuwasz kategorię która zawiera podkategorię, pamiętaj, że podkategorie zostaną również usunięte')}">Usuń</button>
+                <button type="submit" class="btn btn-md btn-icon"
+                onclick="{return confirm('Jeżeli usuwasz kategorię która zawiera podkategorię, pamiętaj, że podkategorie zostaną również usunięte')}"><i class="fa-solid fa-trash-can"></i></button>
             </form>
         </div>
 
