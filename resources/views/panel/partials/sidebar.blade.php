@@ -73,7 +73,7 @@
         {{ __('menu.seo') }}
     </a>
 
-            <a class="nav-link d-flex align-items-center" href="">
+            <a class="nav-link d-flex align-items-center" href="{{ route('panel.settings.index') }}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear me-2" viewBox="0 0 16 16">
                   <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
                   <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-.58.58l-.316.094c-1.79.527-1.79 3.065 0 3.592l.319.094c.246.073.434.26.58.58l.094.316c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 .58-.58l.316-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.58-.58l-.094-.316z"/>

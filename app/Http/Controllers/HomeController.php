@@ -6,6 +6,7 @@ use App\Http\Requests\HomeRequest;
 use Illuminate\Http\Request;
 use App\Models\Home;
 use App\Models\Baner;
+use App\Models\Post;
 
 class HomeController extends Controller
 {
@@ -24,6 +25,8 @@ class HomeController extends Controller
         return [
             'home' => Home::where('is_home', 1)->first(),
             'baner' => Baner::where('is_active', 1)->first(),
+
+            'latestPosts' => Post::latest()->take(3)->get()
         ];
     }
 
@@ -33,6 +36,12 @@ class HomeController extends Controller
         $data = $this->loadHomeData();
         return view('home', $data);
     }
+
+    // public function index()
+    // {
+    //     $latestPosts = Post::query()->latest()->take(3)->get();
+    //     return view('home', compact('latestPosts'));
+    // }
 
     public function create()
     {
@@ -50,15 +59,6 @@ class HomeController extends Controller
         return view('panel.home.edit', $data);
     }
 
-    // /**
-    //  * Show the application dashboard.
-    //  *
-    //  * @return \Illuminate\Contracts\Support\Renderable
-    //  */
-    // public function index()
-    // {
-    //     return view('home');
-    // }
 
     public function store(HomeRequest $request)
     {

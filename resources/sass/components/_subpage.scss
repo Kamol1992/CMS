@@ -1,0 +1,81 @@
+@use '../base/variables' as *;
+
+.subpage {
+  color: $color-text;
+
+  &-hero {
+    position: relative;
+    padding: 94px 0 74px;
+    color: $color-white;
+    background: linear-gradient(115deg, #152236 0%, #233e60 100%);
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      right: -120px;
+      top: -180px;
+      border-radius: 50%;
+      background: rgba(86, 151, 255, .13);
+      pointer-events: none;
+    }
+
+    &__inner { position: relative; z-index: 1; max-width: 790px; }
+    &__eyebrow { display: block; margin-bottom: 18px; color: #a9c9ff; font-size: .73rem; font-weight: 800; letter-spacing: .16em; }
+    &__title { margin: 0 0 20px; font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 800; line-height: 1.13; letter-spacing: -.035em; }
+    &__description { max-width: 660px; margin: 0 0 30px; color: #d7e3f4; font-size: 1.07rem; line-height: 1.85; }
+  }
+
+  &-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px;
+    color: #cbd9ec;
+    font-size: .8rem;
+    a { color: #fff; text-decoration: none; &:hover { text-decoration: underline; } }
+    span:last-child { color: #9dbfff; }
+  }
+
+  &-content { padding: 90px 0 100px; background: $color-white; }
+  &-eyebrow { display: inline-block; margin-bottom: 13px; color: $color-primary; font-size: .73rem; font-weight: 800; letter-spacing: .15em; }
+  &-content__heading {
+    margin-bottom: 35px;
+    h2 { margin-bottom: 20px; font-size: clamp(1.8rem, 3vw, 2.55rem); font-weight: 800; letter-spacing: -.035em; }
+  }
+  &-heading-line { display: block; width: 48px; height: 3px; border-radius: 3px; background: $color-primary; }
+  &-featured {
+    margin: 0 0 40px;
+    img { display: block; width: 100%; max-height: 470px; object-fit: cover; border-radius: 14px; }
+  }
+  &-article {
+    color: $color-text;
+    font-size: 1rem;
+    line-height: 1.95;
+    &__body { overflow-wrap: anywhere; }
+    p { margin-bottom: 1.4rem; }
+    h2, h3 { margin: 2.2rem 0 1rem; font-weight: 800; line-height: 1.3; }
+    a { color: $color-primary; &:hover { color: $color-primary-hover; } }
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+    img { max-width: 100%; height: auto; border-radius: 12px; }
+  }
+
+  &-cta {
+    padding: 65px 0;
+    background: linear-gradient(110deg, #edf4ff, #f8fbff);
+    h2 { margin-bottom: 15px; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.03em; }
+    p { max-width: 620px; margin: 0; color: $color-muted; line-height: 1.8; }
+    &__button { padding: .9rem 1.5rem; border-radius: 8px; background: $color-primary; border-color: $color-primary; font-weight: 700; &:hover { background: $color-primary-hover; border-color: $color-primary-hover; } }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .subpage {
+    &-hero { padding: 65px 0 55px; }
+    &-content { padding: 58px 0 65px; }
+    &-featured { margin-bottom: 28px; img { max-height: 300px; } }
+    &-cta { padding: 50px 0; }
+  }
+}

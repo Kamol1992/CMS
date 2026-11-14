@@ -7,6 +7,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\FooterController;
+use App\Http\Controllers\SectionController;
+use App\Http\Controllers\SectionCardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -83,6 +85,19 @@ Route::middleware('auth')->group(function () {
     Route::delete('/panel/menu/remove/{id}', [App\Http\Controllers\MenuController::class, 'remove'])->name('panel.menu.remove');
     Route::put('/panel/menu/{menu}', [App\Http\Controllers\MenuController::class, 'update'])->name('panel.menu.update');
 
+    //Section Routes
+    // Route::post('/panel/pages/{page}/sections',[SectionController::class, 'store'])->name('panel.pages.sections.store');
+    Route::post('/panel/sections/{ownerType}/{ownerId}',[SectionController::class, 'store'])->where(['ownerType' => 'page|home|post','ownerId' => '[0-9]+',])->name('panel.sections.store');
+    Route::put('/panel/sections/{section}',[SectionController::class, 'update'])->where(['section' => '[0-9]+',])->name('panel.sections.update');
+    // Lista elementów przypisanych do sekcji
+    Route::get('/panel/sections/{section}/cards', [SectionCardController::class, 'index'])->whereNumber('section')->name('panel.sections.cards.index');
+    // Dodawanie elementu do sekcji
+    Route::post('/panel/sections/{section}/cards', [SectionCardController::class, 'store'])->whereNumber('section')->name('panel.sections.cards.store');
+    // Edycja elementu sekcji
+    Route::put('/panel/sections/{section}/cards/{card}', [SectionCardController::class, 'update'])->whereNumber('section')->whereNumber('card')->name('panel.sections.cards.update');
+    // Usuwanie elementu sekcji
+    Route::delete('/panel/sections/{section}/cards/{card}', [SectionCardController::class, 'destroy'])->whereNumber('section')->whereNumber('card')->name('panel.sections.cards.destroy');
+
     // Footer Routes
     Route::get('/panel/footer/create', [App\Http\Controllers\FooterController::class, 'create'])->name('panel.footer.create');
     Route::get('/panel/footer/edit', [App\Http\Controllers\FooterController::class, 'edit'])->name('panel.footer.edit');
@@ -90,6 +105,10 @@ Route::middleware('auth')->group(function () {
     // Route::put('/panel/footer/update', [App\Http\Controllers\FooterController::class, 'update'])->name('panel.footer.update');
     Route::put('/footer/update', [FooterController::class, 'massUpdate']) ->name('panel.footer.update');
     // Route::get('/footer', [App\Http\Controllers\FooterController::class, 'show'])->name('footer.show');
+
+    //Settings Routes
+    Route::get('/panel/settings', [App\Http\Controllers\SettingsController::class, 'index'])->name('panel.settings.index');
+    Route::put('/panel/settings/update', [App\Http\Controllers\SettingsController::class, 'update'])->name('settings.update');
 });
 
 

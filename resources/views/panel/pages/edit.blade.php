@@ -39,58 +39,6 @@
                     <div class="p-3 mb-2 bg-success text-white">{{ session('success') }}</div>
                 @endif
                 <div class="card shadow-sm">
-                    {{-- <div class="card-body">
-                        <form method="POST" action="{{ route('panel.page.update', $page) }}" enctype="multipart/form-data">
-                            @csrf
-                            @method('PUT')
-                            <div class="mb-3">
-                                <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('page.seo_url') }}</label>
-                                <input type="text" class="form-control" id="url" name="url" value="{{ old('url', $page->url) }}">
-                            </div>
-                                <label for="title" class="form-label">{{ __('page.title') }}</label>
-                                <input type="text" class="form-control" id="title" name="title" value="{{ old('title', $page->title) }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="content" class="form-label">{{ __('page.content') }}</label>
-                                <textarea name="content" id="ck_editor">{{ old('content', $page->content) }}</textarea>
-                            </div>
-                            <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('page.excerpt') }}</label>
-                                <input type="text" class="form-control" id="excerpt" name="excerpt" value="{{ old('excerpt', $page->excerpt) }}">
-                            </div>
-                            <div class="mb-3">
-                                <label for="image" class="form-label">Obrazek wpisu</label>
-                                @if($page->image)
-                                    <div class="mb-3">
-                                        <p>Aktualny obrazek:</p>
-                                        <img src="{{ asset('storage/' . $page->image) }}"
-                                            alt="{{ $page->image_alt ?? $page->title }}"
-                                            class="img-fluid rounded"
-                                            style="max-height: 200px;">
-                                    </div>
-                                @endif
-                                <p class="text-muted small mt-2">
-                                    {{ basename($page->image) }}
-                                </p>
-                                <input type="file" class="form-control" id="image" name="image" accept="image/*">
-                                @error('image') <div class="text-danger small">{{ $message }}</div> @enderror
-                            </div>
-                            <div class="mb-3">
-                                <label for="image_alt" class="form-label">Tekst alternatywny (ALT)</label>
-                                <input type="text" class="form-control" id="image_alt" name="image_alt" placeholder="Krótki opis obrazka">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('page.seo_title') }}</label>
-                                <input type="text" class="form-control" id="seo_title" name="seo_title" value="{{ old('seo_title', $page->seo_title) }}">
-                            </div>
-                            <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('page.seo_description') }}</label>
-                                <input type="text" class="form-control" id="seo_description" name="seo_description" value="{{ old('seo_description', $page->seo_description) }}">
-                            </div>
-                            <button type="submit" class="btn btn-primary">{{ __('page.edit_page') }}</button>
-                        </form> --}}
                     <div class="card-body">
                         @include('panel.partials.page.form', [
                             'action' => route('panel.page.update', $page),
@@ -101,18 +49,79 @@
                         ])
                     </div>
                 </div>
+                <div class="card mt-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Sekcje podstrony</h5>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#createSectionModal"
+                    >
+                        <i class="bi bi-plus-lg"></i>
+                        Dodaj sekcję
+                    </button>
+                </div>
+                <div class="card-body">
+                    @forelse($page->sections as $section)
+
+                        <div class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <strong>{{ $section->name }}</strong>
+
+                                <small class="text-muted d-block">
+                                    Typ: {{ $section->type }}
+                                </small>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-secondary">
+                                    #{{ $section->sort_order }}
+                                </span>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#editSectionModal{{ $section->id }}"
+                                >
+                                    <i class="bi bi-pencil"></i>
+                                    Edytuj
+                                </button>
+
+                            </div>
+
+                        </div>
+                        @include('panel.sections._edit-modal', [
+                            'section' => $section,
+                            'action' => route('panel.sections.update', $section),
+                        ])
+                    @empty
+                        <p class="text-muted mb-0">
+                            Ta podstrona nie posiada jeszcze żadnych sekcji.
+                        </p>
+
+                    @endforelse
+                </div>
+            </div>
+            @include('panel.sections._create-modal', [
+                'action' => route('panel.sections.store', [
+                    'ownerType' => 'page',
+                    'ownerId' => $page->id
+                ])
+            ])
             </section>
         </div>
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
         ClassicEditor
             .create(document.querySelector('#ck_editor'))
             .catch(error => {
                 console.error(error);
             });
-    </script>
+    </script> --}}
 </body>
 </html>

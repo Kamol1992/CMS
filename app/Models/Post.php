@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Traits\HasUniqueFields;
+use App\Models\Section;
 
 class Post extends Model
 {
@@ -23,9 +24,6 @@ class Post extends Model
         'seo_description',
         'image',
         'image_alt',
-        // 'withdrawn_on',
-        // 'withdrawn_who',
-        // 'published_at',
     ];
 
     const STATUS_DRAFT = 1;
@@ -43,40 +41,15 @@ class Post extends Model
     {
         return $this->belongsTo(Status::class);
     }
+    public function sections()
+    {
+        return $this->morphMany(Section::class, 'sectionable')->orderBy('sort_order');
+    }
 
     public function scopeActive($query)
     {
         return $query->where('status_id', '!=', self::STATUS_REMOVED);
     }
-
-    // public static function generateFilename(\Illuminate\Http\UploadedFile $file)
-    // {
-    //     $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-    //     $extension = $file->getClientOriginalExtension();
-    //     return $originalName . '-' . time() . '.' . $extension;
-    // }
-
-    // public static function generateUniqueTitle($title)
-    // {
-    //     $orgTitle = $title;
-    //     $counter = 1;
-    //     while (self::where('title', $title)->exists()) {
-    //         $title = $orgTitle . '_' . $counter;
-    //         $counter++;
-    //     }
-    //     return $title;
-    // }
-
-    // public static function generateUniqueUrl($url)
-    // {
-    //     $orgUrl = $url;
-    //     $counter = 1;
-    //     while (self::where('url', $url)->exists()) {
-    //         $url = $orgUrl . '-' . $counter;
-    //         $counter++;
-    //     }
-    //     return $url;
-    // }
 
     public static function createFromRequest($request)
     {
@@ -102,8 +75,12 @@ class Post extends Model
             $filename = self::generateFilename($request->file('image'));
             $data['image'] = $request->file('image')->storeAs('posts', $filename, 'public');
         }
-        $data['title'] = self::generateUniqueTitle($data['title']);
-        $data['url'] = self::generateUniqueUrl($request->url ?: Str::slug($data['title']));
+        if(isset($data['title']) && $data['title'] !== $post->title){
+            $data['title'] = self::generateUniqueTitle($data['title']);
+        }
+        if(isset($data['url']) && $data['url'] !== $post->url){
+            $data['url'] = self::generateUniqueUrl($request->url ?: Str::slug($data['title']));
+        }
         $post->update($data);
         return $post;
     }

@@ -88,13 +88,13 @@
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
         ClassicEditor
             .create(document.querySelector('#ck_editor'))
             .catch(error => {
                 console.error(error);
             });
-    </script>
+    </script> --}}
 </body>
 </html>

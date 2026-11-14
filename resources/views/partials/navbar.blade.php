@@ -1,64 +1,70 @@
-<?php
-// dd($menu_items);
+{{-- <?php
 ?>
-
-{{-- <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#">LaravelSite</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link active" href="#">Strona główna</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">O nas</a></li>
-                <li class="nav-item"><a class="nav-link" href="#services">Usługi</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Kontakt</a></li>
-            </ul>
-        </div>
-    </div>
-</nav> --}}
-
-
 <!-- NEW MULTI-LEVEL MENU -->
 <nav class="pure-menu">
     <ul class="menu">
+        @if(!empty($globalSettings['logo']))
+        <img
+            src="{{ asset('storage/' . $globalSettings['logo']) }}"
+            alt="Logo strony"
+            style="max-height: 60px;"
+        >
+        @endif
         @foreach ($menu_items as $item)
             @include('components.menu-item', ['item' => $item])
         @endforeach
     </ul>
-</nav>
+</nav> --}}
 
 
-{{-- <style>
-/* Styl submenu */
-.dropdown-submenu {
-    position: relative;
-}
+<header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light" aria-label="Nawigacja główna">
+        <div class="container">
+            {{-- Logo --}}
+            <a class="navbar-brand" href="{{ url('/') }}" aria-label="Strona główna">
+                @if (!empty($globalSettings['logo']))
+                    <img
+                        src="{{ asset('storage/' . $globalSettings['logo']) }}"
+                        alt="Logo strony"
+                        class="navbar-logo"
+                    >
+                @else
+                    <span class="brand-mark">A<span>.</span></span>
+                @endif
+            </a>
 
-.dropdown-submenu > .dropdown-menu {
-    top: 0;
-    left: 100%;
-    margin-left: .1rem;
-    margin-right: .1rem;
-}
+            {{-- Przycisk mobilnego menu --}}
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Rozwiń menu"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-/* Strzałka wskazująca submenu */
-.dropdown-submenu > a::after {
-    content: "›";
-    float: right;
-    margin-top: 5px;
-    font-size: 14px;
-}
+            {{-- Menu --}}
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    @foreach ($menu_items as $item)
+                        @include('components.menu-item', [
+                            'item' => $item
+                        ])
+                    @endforeach
+                </ul>
+                {{-- Przycisk CTA --}}
+                <a class="btn btn-primary btn-sm nav-cta" href="{{ url('/kontakt') }}">
+                    Skontaktuj się
+                    <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
 
-/* Mobile – submenu otwiera się pod spodem */
-@media (max-width: 991px) {
-    .dropdown-submenu > .dropdown-menu {
-        left: 0;
-        margin-left: 0;
-    }
-}
+            </div>
+        </div>
+    </nav>
+</header>
 
-</style> --}}
+
 

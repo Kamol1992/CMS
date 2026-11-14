@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
+use App\Models\Page;
+use App\Models\Post;
 
 class Menu extends Model
 {
@@ -50,8 +52,14 @@ class Menu extends Model
         $url = null;
 
         match ((int) $request->input('link_type_id')) {
-        1 => $pageId = $request->input('page_id'),
-        2 => $postId = $request->input('post_id'),
+        1 => [
+            $pageId = $request->input('page_id'),
+            $url = Page::find($pageId)?->url
+        ],
+        2 => [
+            $postId = $request->input('post_id'),
+            $url = Post::find($postId)?->url
+        ],
         3 => $url = $request->input('custom_url'),
         default => null,
         };
@@ -77,8 +85,14 @@ class Menu extends Model
         $url = null;
 
         match ((int) $request->input('link_type_id')) {
-        1 => $pageId = $request->input('page_id'),
-        2 => $postId = $request->input('post_id'),
+        1 => [
+            $pageId = $request->input('page_id'),
+            $url = Page::find($pageId)?->url
+        ],
+        2 => [
+            $postId = $request->input('post_id'),
+            $url = Post::find($postId)?->url
+        ],
         3 => $url = $request->input('custom_url'),
         default => null,
         };

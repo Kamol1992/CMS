@@ -14,7 +14,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call([StatusesTableSeeder::class, LinkTypesSeeder::class, RolesAndPermissionsSeeder::class, AssignAdminSeeder::class]);
+        $this->call([
+            StatusesTableSeeder::class,
+            LinkTypesSeeder::class,
+            RolesAndPermissionsSeeder::class,
+            AssignAdminSeeder::class,
+            SettingsGroupSeederLogoFavicon::class
+        ]);
         // $this->call(RolesAndPermissionsSeeder::class);
         // \App\Models\User::factory(10)->create();
 

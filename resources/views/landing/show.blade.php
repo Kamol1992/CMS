@@ -1,55 +1,62 @@
-<?php
-echo $page->title;
-// dd($page);
-?>
 @extends('layouts.app')
 
-@section('title', $page->title)
+@section('title', $page->seo_title ?? $page->title)
+@section('meta_description', $page->seo_description ?? '')
 
 @section('content')
-<div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-
-            <!-- Tytuł wpisu -->
-            <h1 class="mb-3">{{ $page->title }}</h1>
-
-            <!-- Meta informacje -->
-            <div class="text-muted mb-4">
-                <small>
-                    Autor: {{ $page->user->name ?? 'Anonim' }} |
-                    Opublikowano: {{ $page->created_at->format('d.m.Y') }}
-                </small>
+<main class="subpage">
+    <section class="subpage-hero">
+        <div class="container">
+            <div class="subpage-hero__inner">
+                <span class="subpage-hero__eyebrow">STUDIO A / {{ $page->title }}</span>
+                <h1 class="subpage-hero__title">{{ $page->title }}</h1>
+                @if(!empty($page->seo_description))
+                    <p class="subpage-hero__description">{{ $page->seo_description }}</p>
+                @endif
+                <nav class="subpage-breadcrumbs" aria-label="Ścieżka nawigacji">
+                    <a href="{{ url('/') }}">Strona główna</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">{{ $page->title }}</span>
+                </nav>
             </div>
-
-            <!-- Obrazek wyróżniający (opcjonalnie) -->
-            @if(isset($page->image))
-                <img src="{{ asset('storage/' . $page->image) }}"
-                     class="img-fluid rounded mb-4"
-                     alt="{{ $page->title }}">
-            @endif
-
-            <!-- Treść wpisu -->
-            <div class="mb-5">
-                {!! nl2br(e($page->content)) !!}
-            </div>
-
-            <!-- SEO sekcja (opcjonalnie) -->
-            @if($page->seo_description)
-                <div class="alert alert-info">
-                    <strong>Opis SEO:</strong> {{ $page->seo_description }}
-                </div>
-            @endif
-
-            <!-- Powrót do listy -->
-            <div class="mt-4">
-                <a href="{{ route('blog.index') }}" class="btn btn-outline-primary">
-                    ← Powrót do listy wpisów
-                </a>
-            </div>
-
         </div>
-    </div>
-</div>
-@endsection
+    </section>
 
+    <section class="subpage-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9">
+                    <div class="subpage-content__heading">
+                        <span class="subpage-eyebrow">POZNAJ NASZĄ OFERTĘ</span>
+                        <h2>{{ $page->title }}</h2>
+                        <span class="subpage-heading-line"></span>
+                    </div>
+                    @if(!empty($page->image))
+                        <figure class="subpage-featured">
+                            <img src="{{ asset('storage/' . $page->image) }}" alt="{{ $page->title }}" loading="lazy">
+                        </figure>
+                    @endif
+                    <article class="subpage-article">
+                        <div class="subpage-article__body">{!! nl2br(e($page->content ?? '')) !!}</div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="subpage-cta">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="subpage-eyebrow">POROZMAWIAJMY</span>
+                    <h2>Masz pomysł na projekt?</h2>
+                    <p>Opowiedz nam o swoich potrzebach. Wspólnie znajdziemy rozwiązanie dopasowane do Twojego biznesu.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url('/#contact') }}" class="btn btn-primary subpage-cta__button">Skontaktuj się z nami <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+@endsection

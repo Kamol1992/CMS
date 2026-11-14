@@ -24,7 +24,7 @@
     };
 @endphp
 
-<footer class="bg-dark text-light py-5 mt-5">
+<footer class="footer-section text-light py-5 mt-5">
     <div class="container">
         <div class="row justify-content-center">
 

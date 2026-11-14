@@ -61,20 +61,58 @@
                         ])
                     </div>
                 </div>
+                <div class="card mt-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Sekcje podstrony</h5>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#createSectionModal"
+                    >
+                        <i class="bi bi-plus-lg"></i>
+                        Dodaj sekcję
+                    </button>
+                </div>
+                <div class="card-body">
+                    @forelse($home->sections as $section)
+                        <div class="border rounded p-3 mb-2 d-flex justify-content-between">
+                            <div>
+                                <strong>{{ $section->name }}</strong>
+                                <small class="text-muted d-block">
+                                    Typ: {{ $section->type }}
+                                </small>
+                            </div>
+                            <span class="badge bg-secondary">
+                                #{{ $section->sort_order }}
+                            </span>
+                        </div>
+                    @empty
+                        <p class="text-muted mb-0">
+                            Ta podstrona nie posiada jeszcze żadnych sekcji.
+                        </p>
+                    @endforelse
+                </div>
             </div>
+            @include('panel.sections._create-modal', [
+                'action' => route('panel.sections.store', [
+                    'ownerType' => 'home',
+                    'ownerId' => $home->id
+                ])
+            ])
             </section>
         </div>
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
         ClassicEditor
             .create(document.querySelector('#ck_editor'))
             .catch(error => {
                 console.error(error);
             });
-    </script>
+    </script> --}}
 </body>
 </html>
 

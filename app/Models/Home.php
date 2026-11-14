@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Traits\HasUniqueFields;
 use Illuminate\Support\Facades\Storage;
 use Mews\Purifier\Casts\CleanHtml;
+use App\Models\Section;
 
 class Home extends Model
 {
@@ -43,6 +44,11 @@ class Home extends Model
     public function status()
     {
         return $this->belongsTo(Status::class);
+    }
+
+    public function sections()
+    {
+        return $this->morphMany(Section::class, 'sectionable')->orderBy('sort_order');
     }
 
     public static function createFromRequest($request)

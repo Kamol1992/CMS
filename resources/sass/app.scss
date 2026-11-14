@@ -1,3 +1,17 @@
+
+@use 'base/variables';
+@use 'components/navbar';
+@use 'components/baner';
+@use 'components/home';
+@use 'components/footer';
+
+@use 'components/subpage';
+@use 'components/blogs_list';
+@use 'components/post';
+@use 'components/modal';
+
+
+
 // Fonts
 @import url('https://fonts.bunny.net/css?family=Nunito');
 

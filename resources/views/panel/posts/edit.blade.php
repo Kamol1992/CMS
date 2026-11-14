@@ -24,9 +24,6 @@
                 </div>
             </div>
             <section class="mt-4">
-                {{-- @if(session('success'))
-                    <p style="color: green;">{{ session('success') }}</p>
-                @endif --}}
                 @if ($errors->any())
                     <div class="alert alert-danger bg-danger text-white">
                         <ul class="mb-0">
@@ -40,57 +37,6 @@
                 @endif
                 <div class="card shadow-sm">
                     <div class="card-body">
-                        {{-- <form method="POST" action="{{ route('panel.post.update', $post) }}" enctype="multipart/form-data">
-                            @csrf
-                            @method('PUT')
-                            <div class="mb-3">
-                                <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('post.seo_url') }}</label>
-                                <input type="text" class="form-control" id="url" name="url" value="{{ old('url', $post->url) }}">
-                            </div>
-                                <label for="title" class="form-label">{{ __('post.title') }}</label>
-                                <input type="text" class="form-control" id="title" name="title" value="{{ old('title', $post->title) }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="content" class="form-label">{{ __('post.content') }}</label>
-                                <textarea name="content" id="ck_editor">{{ old('content', $post->content) }}</textarea>
-                            </div>
-                            <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('post.excerpt') }}</label>
-                                <input type="text" class="form-control" id="excerpt" name="excerpt" value="{{ old('excerpt', $post->excerpt) }}">
-                            </div>
-                            <div class="mb-3">
-                                <label for="image" class="form-label">Obrazek wpisu</label>
-                                @if($post->image)
-                                    <div class="mb-3">
-                                        <p>Aktualny obrazek:</p>
-                                        <img src="{{ asset('storage/' . $post->image) }}"
-                                            alt="{{ $post->image_alt ?? $post->title }}"
-                                            class="img-fluid rounded"
-                                            style="max-height: 200px;">
-                                    </div>
-                                @endif
-                                <p class="text-muted small mt-2">
-                                    {{ basename($post->image) }}
-                                </p>
-                                <input type="file" class="form-control" id="image" name="image" accept="image/*">
-                                @error('image') <div class="text-danger small">{{ $message }}</div> @enderror
-                            </div>
-                            <div class="mb-3">
-                                <label for="image_alt" class="form-label">Tekst alternatywny (ALT)</label>
-                                <input type="text" class="form-control" id="image_alt" name="image_alt" placeholder="Krótki opis obrazka">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('post.seo_title') }}</label>
-                                <input type="text" class="form-control" id="seo_title" name="seo_title" value="{{ old('seo_title', $post->seo_title) }}">
-                            </div>
-                            <div class="mb-3">
-                                <label for="title" class="form-label">{{ __('post.seo_description') }}</label>
-                                <input type="text" class="form-control" id="seo_description" name="seo_description" value="{{ old('seo_description', $post->seo_description) }}">
-                            </div>
-                            <button type="submit" class="btn btn-primary">{{ __('post.edit_post') }}</button>
-                        </form> --}}
                         @include('panel.partials.post.form', [
                             'action' => route('panel.post.update', $post),
                             'method' => 'PUT',
@@ -99,18 +45,57 @@
                         ])
                     </div>
                 </div>
+                <div class="card mt-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Sekcje podstrony</h5>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#createSectionModal"
+                    >
+                        <i class="bi bi-plus-lg"></i>
+                        Dodaj sekcję
+                    </button>
+                </div>
+                <div class="card-body">
+                    @forelse($post->sections as $section)
+                        <div class="border rounded p-3 mb-2 d-flex justify-content-between">
+                            <div>
+                                <strong>{{ $section->name }}</strong>
+                                <small class="text-muted d-block">
+                                    Typ: {{ $section->type }}
+                                </small>
+                            </div>
+                            <span class="badge bg-secondary">
+                                #{{ $section->sort_order }}
+                            </span>
+                        </div>
+                    @empty
+                        <p class="text-muted mb-0">
+                            Ta podstrona nie posiada jeszcze żadnych sekcji.
+                        </p>
+                    @endforelse
+                </div>
+            </div>
+            @include('panel.sections._create-modal', [
+                'action' => route('panel.sections.store', [
+                    'ownerType' => 'post',
+                    'ownerId' => $post->id
+                ])
+            ])
             </section>
         </div>
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
         ClassicEditor
             .create(document.querySelector('#ck_editor'))
             .catch(error => {
                 console.error(error);
             });
-    </script>
+    </script> --}}
 </body>
 </html>
