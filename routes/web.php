@@ -97,6 +97,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/panel/sections/{section}/cards/{card}', [SectionCardController::class, 'update'])->whereNumber('section')->whereNumber('card')->name('panel.sections.cards.update');
     // Usuwanie elementu sekcji
     Route::delete('/panel/sections/{section}/cards/{card}', [SectionCardController::class, 'destroy'])->whereNumber('section')->whereNumber('card')->name('panel.sections.cards.destroy');
+    Route::delete('/panel/sections/{section}', [SectionController::class, 'destroy'])->whereNumber('section')->name('panel.sections.destroy');
 
     // Footer Routes
     Route::get('/panel/footer/create', [App\Http\Controllers\FooterController::class, 'create'])->name('panel.footer.create');
@@ -109,6 +110,8 @@ Route::middleware('auth')->group(function () {
     //Settings Routes
     Route::get('/panel/settings', [App\Http\Controllers\SettingsController::class, 'index'])->name('panel.settings.index');
     Route::put('/panel/settings/update', [App\Http\Controllers\SettingsController::class, 'update'])->name('settings.update');
+    Route::delete('/panel/settings/image/{key}', [SettingsController::class, 'removeImage'])->name('settings.remove-image');
+
 });
 
 

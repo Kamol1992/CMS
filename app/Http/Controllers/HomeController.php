@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Home;
 use App\Models\Baner;
 use App\Models\Post;
+use App\Models\Section;
 
 class HomeController extends Controller
 {
@@ -22,10 +23,11 @@ class HomeController extends Controller
 
     public function loadHomeData()
     {
+        $home = Home::where('is_home', 1)->first();
         return [
-            'home' => Home::where('is_home', 1)->first(),
+            'home' => $home,
             'baner' => Baner::where('is_active', 1)->first(),
-
+            'sections' => $home ? $home->sections()->where('is_active', 1)->with(['cards'])->orderBy('sort_order')->get() : collect(),
             'latestPosts' => Post::latest()->take(3)->get()
         ];
     }
@@ -76,4 +78,5 @@ class HomeController extends Controller
         $home->updateFromRequest($request, $home);
         return redirect()->route('panel.home.edit', $home)->with('success', 'Strona główna została zaktualizowana!');
     }
+
 }

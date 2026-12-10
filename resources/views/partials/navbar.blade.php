@@ -17,17 +17,20 @@
 </nav> --}}
 
 
-<header class="site-header sticky-top">
+<header class="site-header sticky-top"  style="
+        --navbar-bg:{{ $navbar->styles['background_color'] ?? '' }};
+        --navbar-color: {{ $navbar->styles['font_color'] ?? '' }};
+        {{ $navbar->value ? 'background-image: url(' . asset('storage/' . $navbar->value) . ');
+        background-size: cover;
+        ' : '' }}
+        ">
+
     <nav class="navbar navbar-expand-lg navbar-light" aria-label="Nawigacja główna">
         <div class="container">
             {{-- Logo --}}
             <a class="navbar-brand" href="{{ url('/') }}" aria-label="Strona główna">
-                @if (!empty($globalSettings['logo']))
-                    <img
-                        src="{{ asset('storage/' . $globalSettings['logo']) }}"
-                        alt="Logo strony"
-                        class="navbar-logo"
-                    >
+                @if (!empty($globalSettings['logo']['value']))
+                    <img src="{{ asset('storage/' . $globalSettings['logo']['value']) }}" alt="Logo strony" class="navbar-logo" style="--logo-width: {{ ($globalSettings['logo']['styles']['width'] ?? '3').'rem' }}; }};">
                 @else
                     <span class="brand-mark">A<span>.</span></span>
                 @endif
@@ -48,7 +51,10 @@
 
             {{-- Menu --}}
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav mx-auto gap-lg-3">
+                <ul class="navbar-nav mx-auto gap-lg-3" style="
+                    --navbar-font-family: {{ $navbar->styles['font_family'] ?? 'inherit' }};
+                    --navbar-font-scale: {{ $navbar->styles['font_size'] ?? '' }};
+                    ">
                     @foreach ($menu_items as $item)
                         @include('components.menu-item', [
                             'item' => $item

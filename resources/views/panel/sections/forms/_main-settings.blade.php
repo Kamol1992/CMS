@@ -21,6 +21,26 @@
         <label for="backgroundColor{{ $section->id }}" class="form-label">Kolor tła</label>
         <input type="color" class="form-control form-control-color" id="backgroundColor{{ $section->id }}" name="styles[background_color]" value="{{ old('styles.background_color',data_get($section->styles, 'background_color', '#ffffff')) }}">
     </div>
+    {{-- BACKGROUND-IMAGE --}}
+    <div class="mb-3">
+        <label for="backgroundImage{{ $section->id }}" class="form-label">Obraz tła</label>
+        {{-- Aktualne zdjęcie --}}
+        @if(data_get($section->styles, 'background_image'))
+            <div class="mb-3">
+                <img src="{{ asset('storage/' . data_get($section->styles, 'background_image')) }}" alt="Aktualne tło sekcji" class="img-fluid rounded border" style="max-height: 180px;">
+            </div>
+        @endif
+        {{-- Upload nowego zdjęcia --}}
+        <input type="file" class="form-control" id="backgroundImage{{ $section->id }}" name="background_image" accept="image/*">
+        <small class="text-muted">Wybierz zdjęcie, które będzie tłem sekcji. Maksymalny rozmiar: 5 MB.</small>
+    </div>
+    {{-- USUWANIE ZDJĘCIA --}}
+    @if(data_get($section->styles, 'background_image'))
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="removeBackgroundImage{{ $section->id }}" name="remove_background_image" value="1">
+            <label class="form-check-label" for="removeBackgroundImage{{ $section->id }}">Usuń aktualne zdjęcie tła</label>
+        </div>
+    @endif
     {{-- TEXT-ALIGN --}}
     <div class="mb-3">
         <label for="textAlign{{ $section->id }}" class="form-label">Wyrównanie tekstu</label>

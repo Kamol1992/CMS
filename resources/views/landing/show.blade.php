@@ -4,11 +4,16 @@
 @section('meta_description', $page->seo_description ?? '')
 
 @section('content')
-<main class="subpage">
+<main class="main-container subpage" style="
+    '--main-bg:{{ $globalSettings['main']['styles']['background_color'] ?? '' }};
+    --main-color: {{ $globalSettings['main']['styles']['font_color'] ?? '' }};'
+    --main-font-family: {{ $globalSettings['main']['styles']['font_family'] ?? 'inherit' }};
+    --main-font-scale: {{ $globalSettings['main']['styles']['font_size'] ?? '' }};
+    ">
     <section class="subpage-hero">
         <div class="container">
             <div class="subpage-hero__inner">
-                <span class="subpage-hero__eyebrow">STUDIO A / {{ $page->title }}</span>
+                <span class="subpage-hero__eyebrow">{{ $page->title }}</span>
                 <h1 class="subpage-hero__title">{{ $page->title }}</h1>
                 @if(!empty($page->seo_description))
                     <p class="subpage-hero__description">{{ $page->seo_description }}</p>

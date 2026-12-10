@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -10,83 +10,26 @@ use App\Models\Page;
 use App\Models\Home;
 use App\Models\Post;
 use App\Models\Section;
+use App\Http\Requests\StoreSectionRequest;
+use App\Http\Requests\UpdateSectionRequest;
 use Throwable;
 
 class SectionController extends Controller
 {
-    /**
-     * Dodawanie nowej sekcji do Page, Home lub Post.
-     */
-    public function store(Request $request, string $ownerType, int $ownerId)
+
+    public function store(StoreSectionRequest $request, string $ownerType, int $ownerId)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:150',
-            'type' => 'required|in:text,cards,image,cta',
-            'title' => 'nullable|string|max:255',
-        ]);
-
-        $models = [
-            'page' => Page::class,
-            'home' => Home::class,
-            'post' => Post::class,
-        ];
-
-        abort_unless(array_key_exists($ownerType, $models), 404);
-
-        $owner = $models[$ownerType]::findOrFail($ownerId);
-
-        $owner->sections()->create([
-            'name' => $validated['name'],
-            'type' => $validated['type'],
-            'title' => $validated['title'] ?? null,
-            'sort_order' => ($owner->sections()->max('sort_order') ?? -1) + 1,
-            'is_active' => true,
-        ]);
-
+        $validated = $request->validated();
+        Section::createSection($validated, $ownerType, $ownerId);
         return back()->with('success', 'Sekcja została dodana.');
     }
 
     /**
      * Aktualizacja sekcji i jej kart.
      */
-    public function update(Request $request, Section $section)
+    public function update(UpdateSectionRequest $request, Section $section)
     {
-        // 1. Walidacja danych sekcji.
-        $validated = $request->validate([
-            'name' => 'required|string|max:150',
-            'type' => 'required|in:text,cards,image,cta',
-            'title' => 'nullable|string|max:255',
-            'subtitle' => 'nullable|string|max:255',
-            'content' => 'nullable|string',
-
-            'settings' => 'nullable|array',
-            'styles' => 'nullable|array',
-
-            'sort_order' => 'nullable|integer|min:0',
-            'is_active' => 'nullable|boolean',
-
-            // 2. Walidacja kart.
-            'cards' => 'nullable|array',
-            'cards.*.id' => 'nullable|integer',
-            'cards.*.title' => 'nullable|string|max:255',
-            'cards.*.subtitle' => 'nullable|string|max:255',
-            'cards.*.description' => 'nullable|string',
-
-            'cards.*.image' => 'nullable|image|max:5120',
-            'cards.*.image_alt' => 'nullable|string|max:255',
-            'cards.*.icon' => 'nullable|string|max:100',
-
-            'cards.*.link_url' => 'nullable|string|max:2048',
-            'cards.*.link_label' => 'nullable|string|max:100',
-            'cards.*.link_target' => 'nullable|in:_self,_blank',
-
-            'cards.*.styles' => 'nullable|array',
-            'cards.*.styles.background_color' => 'nullable|string|max:50',
-            'cards.*.styles.text_color' => 'nullable|string|max:50',
-            'cards.*.styles.text_align' => 'nullable|in:left,center,right',
-            'cards.*.styles.border_radius' => 'nullable|numeric|min:0',
-            'cards.*.styles.padding' => 'nullable|string|max:50',
-        ]);
+        $validated = $request->validated();
 
         // 3. Przygotowanie ścieżek zdjęć.
         // Nowe pliki usuniemy w przypadku błędu transakcji.
@@ -116,6 +59,30 @@ class SectionController extends Controller
                     'is_active' => $validated['is_active'] ?? $section->is_active,
                 ]);
 
+                // 4a. Obsługa zdjęcia tła sekcji.
+                $styles = $section->styles ?? [];
+                // Usuwanie aktualnego zdjęcia.
+                if ($request->boolean('remove_background_image')) {
+                    if (!empty($styles['background_image'])) {
+                        $oldImages[] = $styles['background_image'];
+                    }
+                    unset($styles['background_image']);
+                }
+                // Upload nowego zdjęcia.
+                if ($request->hasFile('background_image')) {
+                    // Zapamiętujemy poprzednie zdjęcie.
+                    if(!empty($styles['background_image'])) {
+                        $oldImages[] = $styles['background_image'];
+                    }
+                    // Zapisujemy nowe zdjęcie.
+                    $imagePath = $request->file('background_image')->store('sections', 'public');
+                    $newImages[] = $imagePath;
+                    $styles['background_image'] = $imagePath;
+                }
+                // Zapisujemy zaktualizowane styles.
+                $section->update([
+                    'styles' => $styles,
+                ]);
                 // 5. Obsługujemy karty tylko dla sekcji typu cards.
                 if ($section->type !== 'cards') {
                     return;
@@ -225,5 +192,11 @@ class SectionController extends Controller
             'success',
             'Sekcja i jej karty zostały zapisane.'
         );
+    }
+
+    public function destroy(Section $section)
+    {
+        $section = Section::removeSection($section);
+        return back()->with('success', 'Sekcja i jej karty zostały usunięte.');
     }
 }

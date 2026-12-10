@@ -1,10 +1,31 @@
 
 @use '../base/variables' as *;
+
+//VARIABLES//
+// Kolory podstawowe
+$color-primary: #2463eb;
+$color-primary-dark: #154ac4;
+
+// Kolory tekstu
+$color-ink: #172233;
+$color-muted: #667386;
+
+// Kolory tła i obramowań
+$color-pale: #f5f8fc;
+$color-line: #e8edf4;
+
+$color-white: #ffffff;
+$color-text: #1f2937;
+
+// Zaokrąglenia
+$border-radius: 14px;
 .site-header {
     position: sticky;
     top: 0;
     z-index: 1030;
-    background-color: $color-white;
+    background-color: var(--navbar-bg, #{$color-white});
+    font-size: calc(1rem * var(--navbar-font-scale, 1));
+    font-family: var(--navbar-font-family, inherit);
     box-shadow: $navbar-shadow;
     border-bottom: 1px solid rgba(229, 231, 235, 0.7);
 
@@ -35,6 +56,10 @@
         object-fit: contain;
     }
 
+    .navbar-brand img{
+        width: var(--logo-width, 3rem);
+    }
+
     .brand-mark {
         color: $color-text;
         font-size: 2.2rem;
@@ -50,12 +75,13 @@
     // Pozycje menu
     .navbar-nav {
         align-items: center;
+        font-family: var(--navbar-font-family, inherit);
 
         > .nav-item > .nav-link {
             position: relative;
             padding: 0.65rem 0.4rem;
-            color: $color-muted;
-            font-size: 0.94rem;
+            color: var(--navbar-color, #{$color-text});
+            font-size: calc(0.94rem * var(--navbar-font-scale, 1));
             font-weight: 500;
             transition: color $transition-base;
 

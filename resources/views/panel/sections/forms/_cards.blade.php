@@ -171,32 +171,30 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Font-scale</label>
+                        <input type="text" min="0" max="100" class="form-control" name="cards[{{ $index }}][styles][font_scale]" value="{{ data_get($card->styles, 'font_scale', '1') }}">
+                    </div>
 
+                    {{-- BORDER --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Border</label>
+                        <input type="text" min="0" max="100" class="form-control" name="cards[{{ $index }}][styles][border]" value="{{ data_get($card->styles, 'border', '0px') }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Border Color</label>
+                        <input type="color" min="0" max="100" class="form-control" name="cards[{{ $index }}][styles][border_color]" value="{{ data_get($card->styles, 'border_color', '#e8edf4') }}">
+                    </div>
                     {{-- ZAOKRĄGLENIE --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Zaokrąglenie rogów</label>
-
-                        <input
-                            type="number"
-                            min="0"
-                            max="100"
-                            class="form-control"
-                            name="cards[{{ $index }}][styles][border_radius]"
-                            value="{{ data_get($card->styles, 'border_radius', 10) }}"
-                        >
+                        <input type="text" min="0" max="100" class="form-control" name="cards[{{ $index }}][styles][border_radius]" value="{{ data_get($card->styles, 'border_radius', '10px') }}">
                     </div>
 
                     {{-- PADDING --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Odstęp wewnętrzny (padding)</label>
-
-                        <input
-                            type="text"
-                            class="form-control"
-                            name="cards[{{ $index }}][styles][padding]"
-                            value="{{ data_get($card->styles, 'padding', '20px') }}"
-                            placeholder="np. 20px"
-                        >
+                        <input type="text" class="form-control" name="cards[{{ $index }}][styles][padding]" value="{{ data_get($card->styles, 'padding', '20px') }}" placeholder="np. 20px">
                     </div>
 
                 </div>

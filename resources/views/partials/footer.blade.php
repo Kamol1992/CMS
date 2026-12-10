@@ -24,7 +24,15 @@
     };
 @endphp
 
-<footer class="footer-section text-light py-5 mt-5">
+<footer class="footer-section text-light py-5 mt-5" style="
+        --footer-bg: {{ $footer_styles->styles['background_color'] ?? '' }};
+        --footer-color: {{ $footer_styles->styles['font_color'] ?? '' }};
+        --footer-scale: {{ $footer_styles->styles['font_size'] ?? '' }};
+        --footer-font-family: {{ $footer_styles->styles['font_family'] ?? '' }};
+        {{ $footer_styles->value ? 'background-image: url(' . asset('storage/' . $footer_styles->value) . ');
+        background-size: cover;
+        ' : ''}}
+        ">
     <div class="container">
         <div class="row justify-content-center">
 

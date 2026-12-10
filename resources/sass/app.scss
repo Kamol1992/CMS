@@ -9,6 +9,7 @@
 @use 'components/blogs_list';
 @use 'components/post';
 @use 'components/modal';
+@use 'components/section';
 
 
 
@@ -27,6 +28,15 @@
 // Custom styles
 .content {
   flex: 1;
+}
+
+
+.main-container {
+  font-size: calc(1rem * var(--main-font-scale));
+  font-family: var(--main-font-family);
+  background-color: var(--main-bg);
+  color: var(--main-color);
+  background-image: var(--main-bg-image);
 }
 
 textarea {
