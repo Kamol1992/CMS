@@ -37,9 +37,11 @@
                     --navbar-font-scale: {{ $navbar->styles['font_size'] ?? '' }};
                     ">
                     @foreach ($menu_items as $item)
+                    @if($item->is_active)
                         @include('components.menu-item', [
                             'item' => $item
                         ])
+                    @endif
                     @endforeach
                 </ul>
                 {{-- Przycisk CTA --}}
