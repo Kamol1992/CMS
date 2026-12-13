@@ -45,7 +45,7 @@
                         ])
                     </div>
                 </div>
-             <x-sections-manager :owner="$page"/>
+             <x-sections-manager :owner="$post"/>
             </section>
         </div>
     </main>

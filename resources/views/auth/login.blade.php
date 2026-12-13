@@ -64,9 +64,9 @@
                                 @endif
                             </div>
                             <div class="col-md-8 offset-md-4 mt-2">
-                                <button type="submit" class="btn btn-primary">
+                                <a href="{{ route('register') }}" class="btn btn-primary">
                                     {{ __('Register') }}
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </form>

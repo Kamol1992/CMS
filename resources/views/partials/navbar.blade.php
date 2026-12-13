@@ -1,21 +1,3 @@
-{{-- <?php
-?>
-<!-- NEW MULTI-LEVEL MENU -->
-<nav class="pure-menu">
-    <ul class="menu">
-        @if(!empty($globalSettings['logo']))
-        <img
-            src="{{ asset('storage/' . $globalSettings['logo']) }}"
-            alt="Logo strony"
-            style="max-height: 60px;"
-        >
-        @endif
-        @foreach ($menu_items as $item)
-            @include('components.menu-item', ['item' => $item])
-        @endforeach
-    </ul>
-</nav> --}}
-
 
 <header class="site-header sticky-top"  style="
         --navbar-bg:{{ $navbar->styles['background_color'] ?? '' }};
@@ -56,9 +38,11 @@
                     --navbar-font-scale: {{ $navbar->styles['font_size'] ?? '' }};
                     ">
                     @foreach ($menu_items as $item)
+                    @if($item->is_active)
                         @include('components.menu-item', [
                             'item' => $item
                         ])
+                    @endif
                     @endforeach
                 </ul>
                 {{-- Przycisk CTA --}}
