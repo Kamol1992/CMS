@@ -1,4 +1,3 @@
-
 <header class="site-header sticky-top"  style="
         --navbar-bg:{{ $navbar->styles['background_color'] ?? '' }};
         --navbar-color: {{ $navbar->styles['font_color'] ?? '' }};
@@ -46,10 +45,10 @@
                     @endforeach
                 </ul>
                 {{-- Przycisk CTA --}}
-                <a class="btn btn-primary btn-sm nav-cta" href="{{ url('/kontakt') }}">
+                {{-- <a class="btn btn-primary btn-sm nav-cta" href="{{ url('/kontakt') }}">
                     Skontaktuj się
                     <i class="bi bi-arrow-up-right ms-1"></i>
-                </a>
+                </a> --}}
 
             </div>
         </div>
